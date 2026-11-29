@@ -1,16 +1,23 @@
-// Mod: Qu?n L� Nguy�n T? Ti?ng Vi?t (Tuong t? ElementsManager)
+// Mod: Quản Lý Nguyên Tố Tiếng Việt (Tương tự ElementsManager)
 (function() {
-    // 1. T?o n�t m? giao di?n Qu?n L� tr�n thanh c�ng c? c?a game
-    window.addEventListener("load", function() {
+    function addManagerButton() {
         const toolbar = document.getElementById("toolControls") || document.body;
+        if (!toolbar || document.getElementById("vnElementManagerBtn")) return;
+
         const btn = document.createElement("button");
-        btn.innerText = "??? Qu?n L� Nguy�n T?";
+        btn.id = "vnElementManagerBtn";
+        btn.innerText = "🛠️ Quản Lý Nguyên Tố";
         btn.style.cssText = "background:#2563eb; color:white; border:none; padding:6px 12px; margin:4px; border-radius:4px; cursor:pointer; font-weight:bold; font-family:sans-serif;";
         btn.onclick = toggleVNElementManager;
         toolbar.appendChild(btn);
-    });
+    }
 
-    // 2. T?o h?p tho?i giao di?n ti?ng Vi?t
+    if (document.readyState === "complete") {
+        addManagerButton();
+    } else {
+        window.addEventListener("load", addManagerButton);
+    }
+
     function createManagerUI() {
         if (document.getElementById("vnElementManagerModal")) return;
 
@@ -20,54 +27,54 @@
 
         modal.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #334155; padding-bottom:8px;">
-                <h3 style="margin:0; color:#38bdf8; font-size:16px;">??? Qu?n L� Nguy�n T?</h3>
+                <h3 style="margin:0; color:#38bdf8; font-size:16px;">🛠️ Quản Lý Nguyên Tố</h3>
                 <button id="closeVNManager" style="background:#ef4444; color:white; border:none; border-radius:4px; padding:2px 8px; cursor:pointer;">X</button>
             </div>
 
-            <label style="font-size:12px; color:#94a3b8;">M� ID nguy�n t? (vi?t li?n, kh�ng d?u):</label>
+            <label style="font-size:12px; color:#94a3b8;">Mã ID nguyên tố (viết liền, không dấu):</label>
             <input id="vnElemId" type="text" placeholder="vd: pho_bo, hat_nhan_x" style="width:100%; padding:6px; margin:4px 0 10px 0; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px; box-sizing:border-box;">
 
-            <label style="font-size:12px; color:#94a3b8;">T�n hi?n th?:</label>
-            <input id="vnElemName" type="text" placeholder="vd: Ph? B�" style="width:100%; padding:6px; margin:4px 0 10px 0; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px; box-sizing:border-box;">
+            <label style="font-size:12px; color:#94a3b8;">Tên hiển thị:</label>
+            <input id="vnElemName" type="text" placeholder="vd: Phở Bò" style="width:100%; padding:6px; margin:4px 0 10px 0; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px; box-sizing:border-box;">
 
             <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <div style="flex:1;">
-                    <label style="font-size:12px; color:#94a3b8;">M�u s?c:</label>
+                    <label style="font-size:12px; color:#94a3b8;">Màu sắc:</label>
                     <input id="vnElemColor" type="color" value="#22c55e" style="width:100%; height:32px; border:none; background:none; cursor:pointer;">
                 </div>
                 <div style="flex:1;">
-                    <label style="font-size:12px; color:#94a3b8;">T�nh ch?t v?t l�:</label>
+                    <label style="font-size:12px; color:#94a3b8;">Tính chất vật lý:</label>
                     <select id="vnElemBehavior" style="width:100%; padding:6px; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px;">
-                        <option value="POWDER">B?t / H?t roi (POWDER)</option>
-                        <option value="LIQUID">Ch?t l?ng (LIQUID)</option>
-                        <option value="GAS">Ch?t kh� bay l�n (GAS)</option>
-                        <option value="WALL">Tu?ng c? d?nh (WALL)</option>
-                        <option value="BOUNCE">Bay n?y t? do (BOUNCE)</option>
+                        <option value="POWDER">Bột / Hạt rơi (POWDER)</option>
+                        <option value="LIQUID">Chất lỏng (LIQUID)</option>
+                        <option value="GAS">Chất khí bay lên (GAS)</option>
+                        <option value="WALL">Tường cố định (WALL)</option>
+                        <option value="BOUNCE">Bay nảy tự do (BOUNCE)</option>
                     </select>
                 </div>
             </div>
 
             <div style="display:flex; gap:8px; margin-bottom:14px;">
                 <div style="flex:1;">
-                    <label style="font-size:12px; color:#94a3b8;">Nh�m m?c (Category):</label>
+                    <label style="font-size:12px; color:#94a3b8;">Nhóm mục (Category):</label>
                     <select id="vnElemCategory" style="width:100%; padding:6px; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px;">
-                        <option value="solids">Ch?t r?n (Solids)</option>
-                        <option value="liquids">Ch?t l?ng (Liquids)</option>
-                        <option value="gases">Ch?t kh� (Gases)</option>
-                        <option value="food">Th?c an (Food)</option>
-                        <option value="energy">Nang lu?ng (Energy)</option>
-                        <option value="weapons">Vu kh� (Weapons)</option>
+                        <option value="solids">Chất rắn (Solids)</option>
+                        <option value="liquids">Chất lỏng (Liquids)</option>
+                        <option value="gases">Chất khí (Gases)</option>
+                        <option value="food">Thức ăn (Food)</option>
+                        <option value="energy">Năng lượng (Energy)</option>
+                        <option value="weapons">Vũ khí (Weapons)</option>
                     </select>
                 </div>
                 <div style="flex:1;">
-                    <label style="font-size:12px; color:#94a3b8;">Nhi?t d? m?c d?nh (�C):</label>
+                    <label style="font-size:12px; color:#94a3b8;">Nhiệt độ mặc định (°C):</label>
                     <input id="vnElemTemp" type="number" value="25" style="width:100%; padding:6px; background:#0f172a; color:white; border:1px solid #475569; border-radius:4px; box-sizing:border-box;">
                 </div>
             </div>
 
             <div style="display:flex; gap:8px;">
-                <button id="saveVNElem" style="flex:2; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; font-weight:bold; cursor:pointer;">? T?o / C?p Nh?t</button>
-                <button id="deleteVNElem" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; font-weight:bold; cursor:pointer;">??? X�a</button>
+                <button id="saveVNElem" style="flex:2; background:#10b981; color:white; border:none; padding:8px; border-radius:4px; font-weight:bold; cursor:pointer;">➕ Tạo / Cập Nhật</button>
+                <button id="deleteVNElem" style="flex:1; background:#dc2626; color:white; border:none; padding:8px; border-radius:4px; font-weight:bold; cursor:pointer;">🗑️ Xóa</button>
             </div>
             <p id="vnManagerStatus" style="font-size:12px; color:#fbbf24; margin:8px 0 0 0; text-align:center;"></p>
         `;
@@ -85,18 +92,17 @@
         modal.style.display = modal.style.display === "none" ? "block" : "none";
     }
 
-    // 3. H�m th�m ho?c s?a nguy�n t? tr?c ti?p trong game
     function saveCustomElement() {
         const id = document.getElementById("vnElemId").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_");
         const name = document.getElementById("vnElemName").value.trim() || id;
-        const color = document.getElementById("vnElemColor").value; // D�ng m� hex don chu?n tr�nh l?i showInfo
+        const color = document.getElementById("vnElemColor").value;
         const behaviorKey = document.getElementById("vnElemBehavior").value;
         const category = document.getElementById("vnElemCategory").value;
         const temp = parseFloat(document.getElementById("vnElemTemp").value) || 20;
         const status = document.getElementById("vnManagerStatus");
 
         if (!id) {
-            status.innerText = "?? Vui l�ng nh?p M� ID nguy�n t?!";
+            status.innerText = "⚠️ Vui lòng nhập Mã ID nguyên tố!";
             return;
         }
 
@@ -118,23 +124,21 @@
             temp: temp
         };
 
-        // C?p nh?t l?i n�t nguy�n t? tr�n thanh c�ng c? Sandboxels
         if (typeof createElementButton === "function") {
             const oldBtn = document.getElementById("elementButton-" + id);
             if (oldBtn) oldBtn.remove();
             createElementButton(id);
         }
 
-        status.innerText = "? �� luu nguy�n t?: " + name + " (" + id + ")";
+        status.innerText = "✅ Đã lưu nguyên tố: " + name + " (" + id + ")";
     }
 
-    // 4. H�m x�a nguy�n t?
     function deleteCustomElement() {
         const id = document.getElementById("vnElemId").value.trim().toLowerCase();
         const status = document.getElementById("vnManagerStatus");
 
         if (!id || !elements[id]) {
-            status.innerText = "?? Kh�ng t�m th?y ID n�y d? x�a!";
+            status.innerText = "⚠️ Không tìm thấy ID này để xóa!";
             return;
         }
 
@@ -142,6 +146,6 @@
         const btn = document.getElementById("elementButton-" + id);
         if (btn) btn.remove();
 
-        status.innerText = "??? �� x�a nguy�n t?: " + id;
+        status.innerText = "🗑️ Đã xóa nguyên tố: " + id;
     }
 })();
